@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { SidebarDock } from './SidebarDock';
 import { MobileBottomNav } from './MobileBottomNav';
 import { TopNavigation } from './TopNavigation';
@@ -13,6 +15,7 @@ interface GlassContainerProps {
 }
 
 export const GlassContainer: React.FC<GlassContainerProps> = ({ children }) => {
+  const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
@@ -47,8 +50,17 @@ export const GlassContainer: React.FC<GlassContainerProps> = ({ children }) => {
           onOpenPreferences={() => setPreferencesOpen(true)}
         />
 
-        {/* Dynamic Curated Page Content */}
-        <main className="w-full min-h-[520px]">{children}</main>
+        {/* Dynamic Curated Page Content with Smooth Route Transition */}
+        <main className="w-full min-h-[520px]">
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
+        </main>
       </div>
 
       {/* Modals */}

@@ -38,7 +38,7 @@ export const ContinueWatchingSection: React.FC = () => {
 
       {/* Rail of Compact Horizontal Editorial Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {items.slice(0, 4).map((item) => {
+        {items.slice(0, 4).map((item, idx) => {
           const progressPercent =
             item.durationSeconds > 0
               ? Math.min(100, Math.max(5, Math.round((item.progressSeconds / item.durationSeconds) * 100)))
@@ -47,8 +47,11 @@ export const ContinueWatchingSection: React.FC = () => {
           return (
             <motion.div
               key={item.id}
-              whileHover={{ y: -2 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3, scale: 1.015 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => {
                 playGlassClick();
                 router.push(`/watch/${item.id}`);

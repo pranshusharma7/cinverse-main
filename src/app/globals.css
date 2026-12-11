@@ -270,3 +270,31 @@ button, a, [role="button"] {
   border: 2px solid rgba(255, 245, 235, 0.65);
   animation: playPulseRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
+
+/* Editorial Shimmer Sweep for Primary CTAs */
+.editorial-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.editorial-shimmer:hover::after {
+  left: 145%;
+}

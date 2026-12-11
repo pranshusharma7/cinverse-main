@@ -136,76 +136,106 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ movies, onOpenDetails 
           </div>
 
           {/* Film Metadata Pills */}
-          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap text-xs">
-            {currentMovie.rating ? (
-              <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] font-bold text-[#7A242B] tabular-nums shadow-xs">
-                <Star className="w-3.5 h-3.5 fill-[#C27803] text-[#C27803]" />
-                IMDb {currentMovie.rating.toFixed(1)}
-              </span>
-            ) : null}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`meta-${currentMovie.id}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-2.5 sm:gap-3 flex-wrap text-xs"
+            >
+              {currentMovie.rating ? (
+                <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] font-bold text-[#7A242B] tabular-nums shadow-xs">
+                  <Star className="w-3.5 h-3.5 fill-[#C27803] text-[#C27803]" />
+                  IMDb {currentMovie.rating.toFixed(1)}
+                </span>
+              ) : null}
 
-            {currentMovie.runtime && (
-              <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] text-[#5C4548] font-medium tabular-nums">
-                <Clock className="w-3 h-3 text-[#7A242B]" />
-                {currentMovie.runtime}
-              </span>
-            )}
+              {currentMovie.runtime && (
+                <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] text-[#5C4548] font-medium tabular-nums">
+                  <Clock className="w-3 h-3 text-[#7A242B]" />
+                  {currentMovie.runtime}
+                </span>
+              )}
 
-            {currentMovie.releaseYear && (
-              <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] text-[#5C4548] font-medium tabular-nums">
-                <Calendar className="w-3 h-3 text-[#7A242B]" />
-                {currentMovie.releaseYear}
-              </span>
-            )}
+              {currentMovie.releaseYear && (
+                <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E8DFD4] text-[#5C4548] font-medium tabular-nums">
+                  <Calendar className="w-3 h-3 text-[#7A242B]" />
+                  {currentMovie.releaseYear}
+                </span>
+              )}
 
-            {currentMovie.genres?.slice(0, 2).map((genre) => (
-              <span
-                key={genre}
-                className="px-3 py-1 rounded-full bg-[#F7F2EB] border border-[#E5DDD2] text-[#695155] font-medium"
-              >
-                {genre}
-              </span>
-            ))}
-          </div>
+              {currentMovie.genres?.slice(0, 2).map((genre) => (
+                <span
+                  key={genre}
+                  className="px-3 py-1 rounded-full bg-[#F7F2EB] border border-[#E5DDD2] text-[#695155] font-medium"
+                >
+                  {genre}
+                </span>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           {/* Curator's Synopsis */}
-          <p className="text-xs sm:text-sm text-[#5B4346] leading-relaxed line-clamp-3 max-w-xl font-normal">
-            {currentMovie.overview}
-          </p>
-
-          {/* Action Buttons: Solid Terracotta Pill (Like Reference "Get Started") + Framed Notes */}
-          <div className="flex items-center gap-3 pt-2 flex-wrap">
-            <Link
-              href={`/watch/${currentMovie.id}`}
-              onClick={playGlassClick}
-              onMouseEnter={playGlassHover}
-              className="flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full btn-terracotta font-sans text-xs sm:text-sm font-semibold tracking-wide"
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`overview-${currentMovie.id}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs sm:text-sm text-[#5B4346] leading-relaxed line-clamp-3 max-w-xl font-normal"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Watch Feature Film</span>
-            </Link>
+              {currentMovie.overview}
+            </motion.p>
+          </AnimatePresence>
 
-            <button
+          {/* Action Buttons: Solid Terracotta Pill + Framed Notes */}
+          <div className="flex items-center gap-3 pt-2 flex-wrap">
+            <motion.div
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+            >
+              <Link
+                href={`/watch/${currentMovie.id}`}
+                onClick={playGlassClick}
+                onMouseEnter={playGlassHover}
+                className="editorial-shimmer flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full btn-terracotta font-sans text-xs sm:text-sm font-semibold tracking-wide"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>Watch Feature Film</span>
+              </Link>
+            </motion.div>
+
+            <motion.button
+              whileHover={{ scale: 1.02, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 22 }}
               onClick={handleDetailsClick}
               onMouseEnter={playGlassHover}
-              className="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#F4ECE1] border border-[#DCD3C7] text-[#3D2528] font-medium text-xs sm:text-sm transition-all duration-300 shadow-xs hover:scale-102"
+              className="flex items-center gap-2 px-5 sm:px-7 py-3 rounded-full bg-[#FAF7F2] hover:bg-[#F4ECE1] border border-[#DCD3C7] text-[#3D2528] font-medium text-xs sm:text-sm transition-colors duration-300 shadow-xs"
             >
               <Info className="w-4 h-4 text-[#7A242B]" />
               <span>Film Archive &amp; Notes</span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               onClick={handleToggleWatchlist}
               onMouseEnter={playGlassHover}
               aria-label={inWatchlist ? 'In Watchlist' : 'Add to Watchlist'}
-              className={`p-3 rounded-full border transition-all duration-300 ${
+              className={`p-3 rounded-full border transition-colors duration-300 ${
                 inWatchlist
                   ? 'bg-[#F4ECE1] border-[#7A242B] text-[#7A242B]'
                   : 'bg-[#FAF7F2] hover:bg-[#F4ECE1] border-[#DCD3C7] text-[#5E474A]'
               }`}
             >
               {inWatchlist ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            </button>
+            </motion.button>
           </div>
 
           {/* Bottom Film Index & Chevron Controls */}

@@ -118,9 +118,16 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
           return (
             <motion.div
               key={`${movie.id}-${idx}`}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               whileHover={{ y: -6, scale: 1.025 }}
               whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              transition={{
+                duration: 0.4,
+                delay: Math.min(idx * 0.04, 0.24),
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onClick={() => {
                 playGlassClick();
                 if (onOpenDetails) {

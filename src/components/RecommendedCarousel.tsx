@@ -97,15 +97,22 @@ export const RecommendedCarousel: React.FC<RecommendedCarouselProps> = ({
         ref={scrollContainerRef}
         className="flex items-center gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-3 pt-1 select-none"
       >
-        {movies.map((movie) => {
+        {movies.map((movie, idx) => {
           const inList = watchlistIds[movie.id];
 
           return (
             <motion.div
               key={movie.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               whileHover={{ y: -6, scale: 1.025 }}
               whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              transition={{
+                duration: 0.4,
+                delay: Math.min(idx * 0.04, 0.24),
+                ease: [0.22, 1, 0.36, 1],
+              }}
               onClick={() => {
                 playGlassClick();
                 if (onOpenDetails) {
