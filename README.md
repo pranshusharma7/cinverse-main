@@ -5,6 +5,8 @@ CINÉVERSE is a next-generation online movie discovery and streaming web applica
 
 ---
 
+
+
 ## 🌟 Visual Concept & Architecture
 
 - **Spatial Glassmorphism**: Translucent floating glass panels with multi-layer `backdrop-filter: blur(28px)`, frosted specular borders (`rgba(255, 255, 255, 0.15)`), ambient inner highlights, and glowing drop shadows.
