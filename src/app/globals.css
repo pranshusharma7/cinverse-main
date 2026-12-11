@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #231215;
+  --editorial-terracotta: #7A242B;
+  --editorial-cream: #FAF7F2;
+  --editorial-parchment: #F4ECE1;
+  --editorial-border: #E5DDD2;
+  --liquid-glass-bg: rgba(250, 247, 242, 0.88);
+  --liquid-glass-border: rgba(255, 255, 255, 0.95);
+  --liquid-glass-highlight: rgba(255, 255, 255, 1);
+  --liquid-card-bg: rgba(255, 255, 255, 0.92);
+  --spring-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.4s var(--spring-easing), color 0.4s var(--spring-easing);
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Serif Typography Classes */
+.font-serif {
+  font-family: "Playfair Display", Georgia, "Cormorant Garamond", Cambria, serif;
+}
+
+.font-sans {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Tabular Numerals for Durations and Ratings */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tight Display Title Tracking */
+.tracking-display {
+  letter-spacing: -0.025em;
+}
+
+/* Elegant Editorial Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(245, 238, 228, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 137, 131, 0.4);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7A242B;
+}
+
+/* ========================================================
+   HANDCRAFTED EDITORIAL CINEMA SURFACE SYSTEM
+======================================================== */
+
+/* Editorial Cream & Glass Master Panel */
+.liquid-glass-panel,
+.editorial-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 250, 0.92) 0%,
+    rgba(250, 247, 242, 0.86) 100%
+  );
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 20px 50px -12px rgba(45, 18, 22, 0.07),
+    0 4px 16px -2px rgba(122, 36, 43, 0.03),
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1);
+  transition: all 0.4s var(--spring-easing);
+}
+
+/* Editorial Pill Capsule */
+.liquid-glass-pill,
+.editorial-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(252, 249, 245, 0.85) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 221, 210, 0.9);
+  box-shadow: 
+    0 2px 8px -1px rgba(45, 18, 22, 0.04),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.3s var(--spring-easing);
+}
+
+.liquid-glass-pill:hover,
+.editorial-pill:hover {
+  background: #ffffff;
+  border-color: #D6CBC0;
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 18px -2px rgba(122, 36, 43, 0.09),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+/* Editorial Terracotta Solid Action Button (Like "Get Started" in Reference) */
+.btn-terracotta {
+  background-color: #7A242B;
+  color: #FAF5F0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px -1px rgba(122, 36, 43, 0.35);
+  transition: all 0.3s var(--spring-easing);
+}
+.btn-terracotta:hover {
+  background-color: #641C22;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 8px 24px -2px rgba(122, 36, 43, 0.45);
+}
+.btn-terracotta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Editorial Card with Tactile Lift */
+.liquid-glass-card,
+.editorial-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(250, 247, 242, 0.82) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(235, 228, 219, 0.85);
+  box-shadow: 
+    0 10px 28px -6px rgba(45, 18, 22, 0.06),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1);
+  transition: all 0.4s var(--spring-easing);
+}
+
+.liquid-glass-card:hover,
+.editorial-card:hover {
+  background: #ffffff;
+  border-color: #D6CBC0;
+  box-shadow: 
+    0 18px 42px -8px rgba(45, 18, 22, 0.11),
+    0 0 20px -2px rgba(122, 36, 43, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  transform: translateY(-3px) scale(1.015);
+}
+
+/* Subtle Breathing Glow for Living Room Warmth */
+@keyframes warmBreathingGlow {
+  0% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08) translate(12px, -12px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 0.6;
+  }
+}
+
+.animate-breathing-glow {
+  animation: warmBreathingGlow 12s ease-in-out infinite alternate;
+}
+
+/* Tactile Spring Utilities */
+.spring-hover {
+  transition: transform 0.35s var(--spring-easing), box-shadow 0.35s var(--spring-easing);
+}
+.spring-hover:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.spring-hover:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Hide scrollbar for clean carousels with native touch momentum */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* ========================================================
+   CINEMATIC POSTER HOVER SHEEN & PLAY HALO ANIMATIONS
+======================================================== */
+.poster-sheen {
+  position: relative;
+}
+
+.poster-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 45%,
+    rgba(255, 245, 230, 0.14) 52%,
+    transparent 75%
+  );
+  transform: translateX(-135%) skewX(-12deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-sheen:hover::after {
+  transform: translateX(135%) skewX(-12deg);
+}
+
+@keyframes playPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.play-pulse-ring {
+  position: relative;
+}
+
+.group:hover .play-pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 245, 235, 0.65);
+  animation: playPulseRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
